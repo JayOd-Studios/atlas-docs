@@ -1,6 +1,56 @@
 /* Atlas Docs — sample developer documentation.
    Two themes, a fixed rail, a readable measure and real code blocks. */
 
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--shadcn-background);
+  --color-foreground: var(--shadcn-foreground);
+  --color-card: var(--shadcn-card);
+  --color-card-foreground: var(--shadcn-card-foreground);
+  --color-popover: var(--shadcn-popover);
+  --color-popover-foreground: var(--shadcn-popover-foreground);
+  --color-primary: var(--shadcn-primary);
+  --color-primary-foreground: var(--shadcn-primary-foreground);
+  --color-secondary: var(--shadcn-secondary);
+  --color-secondary-foreground: var(--shadcn-secondary-foreground);
+  --color-muted: var(--shadcn-muted);
+  --color-muted-foreground: var(--shadcn-muted-foreground);
+  --color-accent: var(--shadcn-accent);
+  --color-accent-foreground: var(--shadcn-accent-foreground);
+  --color-destructive: var(--shadcn-destructive);
+  --color-border: var(--shadcn-border);
+  --color-input: var(--shadcn-input);
+  --color-ring: var(--shadcn-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --shadcn-background: var(--bg);
+  --shadcn-foreground: var(--text);
+  --shadcn-card: var(--panel);
+  --shadcn-card-foreground: var(--text);
+  --shadcn-popover: var(--panel);
+  --shadcn-popover-foreground: var(--text);
+  --shadcn-primary: var(--text);
+  --shadcn-primary-foreground: var(--bg);
+  --shadcn-secondary: var(--bg-soft);
+  --shadcn-secondary-foreground: var(--text);
+  --shadcn-muted: var(--bg-soft);
+  --shadcn-muted-foreground: var(--muted);
+  --shadcn-accent: var(--accent-soft);
+  --shadcn-accent-foreground: var(--accent);
+  --shadcn-destructive: var(--warn);
+  --shadcn-border: var(--line);
+  --shadcn-input: var(--line);
+  --shadcn-ring: var(--accent);
+}
+
 :root {
   --bg: #ffffff;
   --bg-soft: #f7f8fa;
@@ -306,7 +356,7 @@ h3 {
 }
 
 .doc-body p { margin-bottom: 14px; max-width: 68ch; }
-.doc-body ul { margin: 0 0 16px; padding-left: 20px; }
+.doc-body ul { margin: 0 0 16px; padding-left: 20px; list-style: disc; }
 .doc-body li { margin-bottom: 6px; max-width: 64ch; }
 .doc-body li::marker { color: var(--muted); }
 
@@ -538,6 +588,80 @@ td code { white-space: nowrap; }
 .doc-foot a:hover { color: var(--accent); }
 
 .scrim { position: fixed; inset: 0; z-index: 15; background: rgba(8, 12, 20, 0.4); }
+
+/* ---------- Motion layer ---------- */
+
+.doc-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.sidebar-rail {
+  position: fixed;
+  left: 263px;
+  top: 60px;
+  bottom: 0;
+  z-index: 25;
+  width: 2px;
+  pointer-events: none;
+}
+.sidebar-rail span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.55;
+  transform-origin: top;
+}
+
+.doc-h2 { position: relative; }
+.doc-h2::after {
+  content: "";
+  position: absolute;
+  left: 0; top: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.doc-h2.is-in::after { transform: scaleX(1); }
+
+.clip-reveal {
+  clip-path: inset(0 0 0 10px);
+  transform: translateX(-6px);
+  transition:
+    clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.clip-reveal.is-in { clip-path: inset(0 0 0 0); transform: none; }
+
+.toc a { position: relative; }
+.toc a.is-active { color: var(--text); border-left-color: transparent; }
+.toc-marker {
+  position: absolute;
+  left: -1px; top: 4px; bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.toc-label { position: relative; }
+
+@media (max-width: 900px) {
+  .sidebar-rail { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-h2::after { transform: scaleX(1); transition: none; }
+  .clip-reveal, .clip-reveal.is-in { clip-path: none; transform: none; transition: none; }
+  .toc-marker { transition: none; }
+}
 
 /* ---------- Responsive ---------- */
 
