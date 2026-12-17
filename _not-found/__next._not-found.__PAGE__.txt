@@ -1,28 +1,33 @@
 1:"$Sreact.fragment"
-2:"/atlas-docs/_next/static/chunks/11o_egfsjtzuz.js"
-3:I[79520,["$2"],""]
-4:I[39756,["$2"],"default"]
-5:I[37457,["$2"],"default"]
-d:I[97367,["$2"],"OutletBoundary"]
-e:"$Sreact.suspense"
-11:"ViewportBoundary"
-12:I[97367,["$2"],"$11"]
-13:"MetadataBoundary"
-14:I[97367,["$2"],"$13"]
-15:I[27201,["$2"],"IconMark"]
-:HL["/atlas-docs/_next/static/chunks/2u6rsmiip_dkx.css","style"]
-6:"Atlas Docs needs JavaScript for navigation, search and the theme switch."
-8:X
-b:X
-b:C
-c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
-9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atlas-docs/_next/static/chunks/2u6rsmiip_dkx.css","precedence":"next"}],["$","script","script-0",{"src":"/atlas-docs/_next/static/chunks/11o_egfsjtzuz.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L3",null,{"id":"atlas-theme-boot","strategy":"beforeInteractive","children":"(function(){try{var saved=localStorage.getItem(\"atlas-theme\");var dark=saved?saved===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches;if(dark)document.documentElement.setAttribute(\"data-theme\",\"dark\");}catch(e){}})();"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","noscript",null,{"children":"Atlas Docs needs JavaScript for navigation, search and the theme switch."}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Deploy your first app — Atlas Docs"}],["$","meta","1",{"name":"description","content":"A sample developer documentation site: searchable navigation, tabbed install, code blocks and versioned pages. Fictional product, built as a portfolio template by JayOd Studios."}],["$","link","2",{"rel":"icon","href":"/atlas-docs/icon.svg?icon.07cgn9ysp569k.svg","sizes":"any","type":"image/svg+xml"}],["$","$L15","3",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"Nsvm4iRfZpaveqCaKi9dJ"}
-f:null
-8:300
-17:true
-8:C
-a:"$undefined"
-7:"$undefined"
-16:"$undefined"
-10:"$undefined"
+2:"/atlas-docs/_next/static/chunks/27dj356ko1s2a.js"
+3:"/atlas-docs/_next/static/chunks/41po8qobxhtxx.js"
+4:"/atlas-docs/_next/static/chunks/0i2j-ib3lgrwq.js"
+5:"/atlas-docs/_next/static/chunks/1clsh2b_p511s.js"
+6:I[79520,["$2","$3","$4","$5"],""]
+7:I[88469,["$2","$3","$4","$5"],"default"]
+8:I[39756,["$2","$3","$4","$5"],"default"]
+9:I[37457,["$2","$3","$4","$5"],"default"]
+a:I[22016,["$2","$3","$4","$5"],""]
+12:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3","$4","$5"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3","$4","$5"],"$18"]
+1a:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/atlas-docs/_next/static/chunks/3o_m8_um80ipx.css","style"]
+b:"Atlas Docs needs JavaScript for search, the theme switch and the table of contents."
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"doc-page not-found","children":[["$","p",null,{"className":"crumbs","children":"404"}],["$","h1",null,{"className":"doc-title","children":"Page not found"}],["$","p",null,{"className":"lede","children":["That page does not exist in Atlas Docs. Try the deploy guide or search with ",["$","kbd",null,{"children":"⌘K"}],"."]}],["$","p",null,{"children":["$","$La",null,{"href":"/","children":"Go to Deploy your first app"}]}]]}],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
+e:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atlas-docs/_next/static/chunks/3o_m8_um80ipx.css","precedence":"next"}],["$","script","script-0",{"src":"/atlas-docs/_next/static/chunks/27dj356ko1s2a.js","async":true}],["$","script","script-1",{"src":"/atlas-docs/_next/static/chunks/41po8qobxhtxx.js","async":true}],["$","script","script-2",{"src":"/atlas-docs/_next/static/chunks/0i2j-ib3lgrwq.js","async":true}],["$","script","script-3",{"src":"/atlas-docs/_next/static/chunks/1clsh2b_p511s.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L6",null,{"id":"atlas-theme-boot","strategy":"beforeInteractive","children":"(function(){try{var saved=localStorage.getItem(\"atlas-theme\");var dark=saved?saved===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches;if(dark){document.documentElement.setAttribute(\"data-theme\",\"dark\");document.documentElement.classList.add(\"dark\");}}catch(e){}})();"}],["$","$L7",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"doc-page not-found","children":[["$","p",null,{"className":"crumbs","children":"404"}],["$","h1",null,{"className":"doc-title","children":"Page not found"}],["$","p",null,{"className":"lede","children":["That page does not exist in Atlas Docs. Try the deploy guide or search with ",["$","kbd",null,{"children":"⌘K"}],"."]}],["$","p",null,{"children":["$","$La",null,{"href":"/","children":"Go to Deploy your first app"}]}]]}],[]]}]}],["$","noscript",null,{"children":"Atlas Docs needs JavaScript for search, the theme switch and the table of contents."}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found — Atlas Docs"}],["$","meta","1",{"name":"description","content":"Atlas Docs — clean technical documentation sample: sidebar navigation, command search, build-time highlighted code blocks, flags reference and error codes. Fictional product, built as a portfolio template by JayOd Studios."}],["$","link","2",{"rel":"icon","href":"/atlas-docs/icon.svg?icon.07cgn9ysp569k.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$d"}},"u":"$@1c","b":"oyJX-Z12EqEeAfUE0Y7V1"}
+14:null
+d:300
+1c:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1b:"$undefined"
+15:"$undefined"

@@ -3,18 +3,24 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/publish.mjs"
+    "index": "node scripts/build-search-index.mjs",
+    "dev": "node scripts/build-search-index.mjs && next dev",
+    "build": "node scripts/build-search-index.mjs && next build && node scripts/publish.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.3",
-    "@radix-ui/react-tabs": "^1.2.5",
+    "@animate-ui/react": "^2.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
     "next": "16.5.2",
+    "radix-ui": "^1.9.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "shiki": "^4.6.1",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {

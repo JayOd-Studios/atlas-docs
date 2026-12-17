@@ -1,117 +1,205 @@
 # Atlas Docs — sample documentation site
 
-A sample docs site built with Next.js and React: a fixed navigation rail with
-search, three client-side pages (deploy, install, errors), tabbed package-manager
-commands, copyable code blocks, a sticky on-this-page rail, prev/next pagers and
-a persisted light/dark theme. It is a **portfolio template** — Atlas is fictional
-and no command in it works.
+A small technical documentation workspace for **Atlas**, a fictional deployment
+CLI. It has five static pages plus a 404, a grouped sidebar, a command-palette
+search, a right-hand table of contents, build-time syntax highlighting, and a
+light/dark theme. Atlas is fictional and no command in these docs works.
 
-- Sector: Developer documentation / product docs
-- Stack: Next.js 16 (App Router, static export) + React 19.3, Tailwind CSS 4 + shadcn/ui, Motion. No webfonts, no CDN, no search service.
-- Local dev: `npm install` then `npm run dev` at <http://localhost:3004/atlas-docs/>
-- Build: `npm run build` (runs `next build` with static export, writes `out/`,
-  then publishes the exported files to this folder's root for GitHub Pages)
-- Source: `app/` (App Router entry) and `app/src/` (components, data, styles)
+- Sector: developer documentation / product docs
+- Stack: Next.js 16 (App Router, static export) + React 19, Tailwind CSS 4,
+  shadcn/ui, Motion, Animate UI, Magic UI, React Bits, Aceternity, Shiki at
+  build time. No webfonts, no CDN, no backend.
+- Local dev: `npm install`, then `npm run dev` at <http://localhost:3004/atlas-docs/>
+- Build: `npm run build` (builds the search index, runs the static export to
+  `out/`, then publishes the export to this folder's root for GitHub Pages)
+- Source: `app/` (routes, data, pages, styles) and `components/` (registry UI)
 
-## The brand, as written
+## Framework decision
 
-| Item | Value |
+**Static Next.js + shadcn/ui + Animate UI build**, not Fumadocs or Nextra.
+Atlas Docs is a small sample workspace (five pages), so a full docs framework
+would add more system than content. The static build keeps the bundle small,
+lets the layout follow the Atlas identity, and still delivers the parts a docs
+site needs: static pages, sidebar navigation, search index at build time,
+on-this-page rail, build-time Shiki, steps, tables and callouts.
+
+If Atlas Docs grows into a real product docs site with many guides, reference
+pages, versioning, MDX authoring and `llms.txt`, use **Fumadocs**
+(`fumadocs-core`, `fumadocs-ui`, `fumadocs-mdx`); its headless mode allows the
+Atlas styling. **Nextra** is the faster alternative if its theme opinions fit.
+
+## Commands
+
+| Script | What it does |
 | --- | --- |
-| Name | Atlas |
-| One-liner | Deploy a build to the region you name, in one command. |
-| Audience | Developers evaluating a deployment platform; Node 20+, comfortable in a terminal. |
-| Tone | Direct, technical, no marketing adjectives. Short paragraphs, real outputs. |
-| Palette (light) | White `#FFFFFF`, ink `#121826`, muted `#5B6675`, indigo `#4F46E5` |
-| Palette (dark) | Ink `#0A0E15`, raised `#101722`, indigo-light `#A5B4FC` |
-| Type | System sans, 15.5px/1.7; monospace for code, labels and versions |
-| Measure | 760px body column, 68ch paragraphs |
+| `npm run dev` | Builds the search index, then runs `next dev` |
+| `npm run build` | Builds the search index, runs `next build` (static export), then publishes `out/` to the repo root |
+| `npm run index` | Rebuilds `app/src/generated/search-index.json` only |
 
-### Screen inventory
+## Routes
 
-1. **Top bar** — brand with "Docs" tag, Guides / API / Changelog, version pill, theme toggle, dashboard link.
-2. **Sidebar** — search, grouped navigation (Getting started, Guides, API reference, More), status line.
-3. **Deploy guide** — lead, prerequisites, three numbered steps, flag table, verification output, pager, helpful vote.
-4. **Install guide** — npm / pnpm / bun tabs, requirements table, verify, troubleshooting note.
-5. **Errors reference** — JSON error body, code table, CLI exit codes, retry guidance.
-6. **On this page** — sticky rail that belongs to each article, with active-section tracking.
-7. **Theme** — light and dark, set before first paint, remembered in `localStorage`.
+| Route | Page | Source |
+| --- | --- | --- |
+| `/` | Deploy your first app | `app/page.jsx` → `app/src/pages/DeployPage.jsx` |
+| `/install/` | Install the CLI | `app/install/page.jsx` → `app/src/pages/InstallPage.jsx` |
+| `/environments/` | Environment variables, previews and rollbacks | `app/environments/page.jsx` → `app/src/pages/EnvironmentsPage.jsx` |
+| `/regions/` | Regions | `app/regions/page.jsx` → `app/src/pages/RegionsPage.jsx` |
+| `/errors/` | Errors | `app/errors/page.jsx` → `app/src/pages/ErrorsPage.jsx` |
+| 404 | Not found | `app/not-found.jsx` |
 
-### Sample content
+Prev/next order: install → deploy → environments → regions → errors. The
+sidebar groups are Getting started, Guides, Reference and Errors.
 
-- CLI: `atlas login`, `atlas deploy --region "eu-west" --prod`, `atlas deploys list --limit 3`.
-- Flags: `--region`, `--prod`, `--dry-run`, `--env`.
-- Errors: `ATL-401` auth, `ATL-409` deploy in progress, `ATL-422` missing build output, `ATL-429` rate limit, `ATL-503` region unavailable.
-- Exit codes: 0 success, 1 build failed, 2 invalid flags, 3 auth failure.
-
-## Next.js structure
+## Structure
 
 | File | Role |
 | --- | --- |
-| `app/layout.jsx` | Root layout, metadata, theme boot script and global CSS import. |
-| `app/page.jsx` | Renders the Atlas Docs app. |
-| `app/icon.svg` | Favicon. |
-| `app/src/App.jsx` | Client state: page routing, search, theme, mobile nav, active TOC. |
-| `app/src/data.js` | Page order, titles, navigation groups, TOC items and section-to-page map. |
-| `app/src/components/DeployGuide.jsx` | Deploy guide content. |
-| `app/src/components/InstallGuide.jsx` | Install guide content and package-manager tabs. |
-| `app/src/components/ErrorsGuide.jsx` | Errors reference content. |
-| `app/src/components/CodeBlock.jsx` | Copyable code block with shadcn Tabs and clipped reveal. |
-| `app/src/components/DocHeading.jsx` | Heading with animated accent rule. |
-| `app/src/components/TableWrap.jsx` | Keyboard-accessible scrolling table region. |
-| `app/src/components/Toc.jsx` | Sticky on-this-page rail with animated active marker. |
-| `app/src/components/Helpful.jsx` | Helpful vote control. |
-| `app/src/components/ScrollChrome.jsx` | Top scroll progress bar and sidebar progress rail. |
-| `app/src/useReducedMotion.js` | Reduced-motion preference hook. |
-| `app/src/styles.css` | Existing Atlas styles plus Tailwind 4 theme tokens and motion layer. |
-| `next.config.mjs` | Static export, `/atlas-docs` base path and unoptimized images. |
-| `postcss.config.mjs` | Tailwind CSS 4 PostCSS plugin. |
-| `components.json` | shadcn/ui configuration. |
-| `components/ui/` | shadcn/ui Button, Input and Tabs. |
-| `lib/utils.js` | shadcn/ui `cn` helper. |
+| `app/layout.jsx` | Root layout, metadata, pre-paint theme boot, `DocsShell` |
+| `app/page.jsx`, `app/*/page.jsx`, `app/not-found.jsx` | Route entries |
+| `app/src/data.mjs` | **Single source** for `SITE`, `COMMANDS`, `OUTPUTS`, `REGIONS`, `FLAGS`, `ERRORS`, `EXIT_CODES`, `PAGES`, `NAV_GROUPS`, `SUGGESTED_PAGES` |
+| `app/src/highlight.js` | Server-only Shiki highlighter (`github-light` / `github-dark` via CSS variables, `defaultColor: false`) |
+| `app/src/navigation.js` | Base path, heading offset (84px), hash helpers, clipboard helper, reduced-motion check |
+| `app/src/components/` | `DocsShell`, `SidebarNav`, `SearchDialog`, `DocPage`, `AnchorHeading`, `CodeBlock`, `DeployTerminal`, `Toc`, `FlagsTable`, `TrafficDiagram`, `Callout`, `Helpful`, `Pager`, `RichText` |
+| `app/src/pages/` | The five page content components (server components) |
+| `app/src/generated/search-index.json` | Generated search index (50 entries: pages, headings, flags, commands, regions, errors, exit codes) |
+| `app/src/styles.css` | Design tokens, component styles, responsive and reduced-motion rules |
+| `scripts/build-search-index.mjs` | Builds the search index from `data.mjs` and page text |
+| `scripts/publish.mjs` | Copies `out/` over the repo root for GitHub Pages |
+| `components/`, `hooks/`, `lib/` | Registry components (see below) and `cn` helper |
 
-`next.config.mjs` sets `output: "export"` and the `/atlas-docs` base path so the
-static export works at the GitHub Pages project URL. `scripts/publish.mjs`
-copies the exported files from `out/` into the repo root. Those root files are
-generated — edit `app/` instead. Keep the exported root files committed so
-GitHub Pages continues to serve the site directly from `main`.
+`next.config.mjs` sets `output: "export"`, `basePath: "/atlas-docs"` and
+`trailingSlash: true`. The root-level export files (`index.html`, `_next/`,
+`install/`, `environments/`, `regions/`, `errors/`, `404.html`, etc.) are
+generated by `scripts/publish.mjs` and committed so GitHub Pages serves the site
+from `main`. Edit `app/`, not the generated root files.
 
-## Motion
+## Installed components and where they are used
 
-The motion layer is restrained and useful, not decorative:
+### shadcn/ui (`components/ui/`)
 
-- A top scroll progress bar and a sidebar progress rail show reading position.
-- The sticky table of contents tracks the visible section and slides its accent
-  marker between links.
-- Section headings draw an accent rule as they enter view.
-- Code blocks reveal with a small clip-and-slide, not a fade.
-- Buttons and tabs use shadcn/ui components with Tailwind utilities.
+| Component | Used in |
+| --- | --- |
+| `sidebar` (+ `sheet` for the mobile drawer) | `DocsShell` shell, `SidebarNav`, `Toc` resolves the mobile breakpoint through `useSidebar` |
+| `breadcrumb` | `DocPage` breadcrumbs (`Docs / Getting started / Deploy your first app`) |
+| `command`, `dialog` | `SearchDialog` (⌘K palette in a dialog) |
+| `collapsible` | `Toc` mobile contents dropdown |
+| `table` | `FlagsTable`, Regions, Errors and Install tables |
+| `badge` | Top bar CLI version badge |
+| `button` | Top bar controls, mobile menu, Helpful vote, feedback form, code comparison |
+| `separator` | Sidebar footer, doc title area |
+| `scroll-area` | Sidebar navigation scroll region |
+| `tooltip` | Theme toggle hint |
+| `sonner` | Feedback toasts (uses a `theme` prop instead of `next-themes`) |
+| `tabs`, `accordion`, `skeleton` | Installed, **not rendered** (package-manager tabs use `ScriptCopyBtn` with an accessible tablist) |
 
-`prefers-reduced-motion` removes the springs, transitions and scroll animation,
-shows headings and code blocks in their final state, and uses instant jumps for
-in-page links.
+### Animate UI (`@animate-ui/react`)
 
-## What to show it for
+| Primitive | Used in |
+| --- | --- |
+| Copy Button | `CodeBlock`, `DeployTerminal`, `CodeComparison`, `ScriptCopyBtn` (check icon and `Copied` state) |
+| Collapsible | `SidebarNav` group collapse/expand |
+| Scroll Progress | `DocsShell` thin top scroll bar |
+| Code Block, Tabs, Accordion, Sidebar, Pinned List | Installed, **not rendered** |
 
-Pitch this at developer-tool companies and anyone with an API: it demonstrates
-information architecture, code blocks that are actually readable in both themes,
-a search that narrows without a search service, sensible error documentation,
-tabbed install commands, and an accessibility pass (skip link, labelled search,
-keyboard-scrollable tables and code blocks, focus styles, reduced motion).
+### Magic UI (`components/ui/`, `components/magicui/`)
 
-## Make it yours
+| Component | Used in |
+| --- | --- |
+| `terminal` | `DeployTerminal`: expected deploy output, typed once on scroll into view, then a static selectable `<pre>`; reduced motion shows the static output at once |
+| `code-comparison` | Deploy page only: output with and without `--dry-run` |
+| `script-copy-btn` (v3 registry) | Install page package-manager commands (npm / pnpm / bun) with build-time highlighted HTML and Animate UI copy feedback |
+| `file-tree` | Installed, **not rendered** |
+| `scroll-progress` | Installed, **not rendered** (Animate UI Scroll Progress is the one bar used) |
 
-- Pages: update `order`, `titles`, `navGroups`, `tocByPage` and `sectionPage` in
-  `app/src/data.js`, then edit the three guide components.
-- Search: it currently matches sidebar link text. For real search, index headings
-  and body copy, or point it at Algolia/Pagefind and keep the same input.
-- Code: the `.tok-*` classes are manual syntax colours; no highlighting library
-  ships here.
-- Brand: the indigo `--accent`, the title in `app/layout.jsx`, the version pill
-  and the footer disclosure.
-- Deploy: run `npm run build`, then commit the source and the generated root export.
+### React Bits, Aceternity, and others
+
+| Component | Status |
+| --- | --- |
+| React Bits `Stepper-TS-TW` | **Used** in `components/Stepper.jsx`, adapted to docs mode: all steps stay visible on a vertical numbered rail, each step title is an anchored `<h3>` in the TOC (no accordion, no wizard chrome) |
+| React Bits `LineSidebar-TS-TW` | Installed, **not rendered** |
+| React Bits `ChapterRail-TS-TW` | Installed, **not rendered** |
+| Aceternity `tracing-beam` | Installed, **not rendered** |
+| Aceternity `animated-tabs` | Installed, **not rendered**; saved as `components/ui/animated-tabs.jsx` (the registry name `tabs` collided with shadcn `tabs`, which was restored) |
+
+Installed-but-unused files are excluded from Tailwind's class scan with
+`@source not` rules in `app/src/styles.css`, so their CSS is not shipped.
+
+## Content rules
+
+- Commands are stored once in `app/src/data.mjs` and copied from the same string
+  that is displayed: `node --version`, `atlas login`, `atlas --version`,
+  `atlas deploy --region "eu-west" --prod`,
+  `atlas deploy --region "eu-west" --prod --dry-run`,
+  `atlas deploy --region "eu-west" --env preview`,
+  `atlas deploy --region "us-east" --prod`,
+  `atlas releases list --limit 3`, `npm install --global @atlas/cli`,
+  `pnpm add --global @atlas/cli`, `bun add --global @atlas/cli`.
+- Flags: `--region`, `--prod`, `--dry-run`, `--env`. Each row has an id
+  (`#flag-region`, `#flag-prod`, `#flag-dry-run`, `#flag-env`).
+- Regions are broad sample labels: `eu-west`, `us-east`, `ap-southeast`. The
+  deploy walkthrough consistently uses `eu-west`; the Regions page explains
+  nearest-region default selection.
+- Errors: `ATL-401`, `ATL-409`, `ATL-422`, `ATL-429`, `ATL-503` (rows link to
+  `#atl-*`; Errors page exposes `#codes` and `#exit-codes`). Exit codes: 0, 1,
+  2, 3.
+- Release output uses `rel_8f21c` (new, live) and `rel_71ba0` (previous, live
+  then retired/addressable for rollback), URL `https://quiet-otter.atlas.run`,
+  readiness check `GET https://quiet-otter.atlas.run/health -> 200 OK`. The
+  deploy terminal, Verify section, releases output and traffic diagram all use
+  the same values.
+- Edit links point at `https://github.com/JayOd-Studios/atlas-docs/edit/main/…`
+  and `/issues`.
+
+## Behaviour notes
+
+- **Search**: build-time index (`scripts/build-search-index.mjs`), `⌘K`/`Ctrl+K`
+  toggles, `/` opens when not typing in a field, Escape closes, arrow keys move
+  and Enter opens. Results group by section with heading context (for example
+  `--dry-run` → *Deploy your first app › Flags*). Empty query shows recent pages
+  (`localStorage` key `atlas-recent`) and suggested pages; no matches show a
+  suggested-pages empty state. Motion is a 160ms scale/fade; reduced motion uses
+  opacity only.
+- **Sidebar**: groups collapse with Animate UI Collapsible and are remembered in
+  `localStorage` (`atlas-nav-open`); the current page's section expands by
+  default. Below 960px the sidebar becomes a shadcn Sheet drawer with its own
+  close button; clicking a link closes it. On desktop the sidebar is fixed under
+  the top bar.
+- **Table of contents**: right rail with scrollspy; mobile has a dropdown under
+  the title (absolute panel, closes on select, outside click or Escape). Clicks
+  smooth-scroll with an 84px offset. Deep links `#flags`, `#verify`, `#codes`,
+  `#exit-codes` and error/flag row ids work.
+- **Headings**: every heading gets a hover/focus anchor that copies the full URL
+  and sets the hash, with a check icon and live-region message.
+- **Code**: Shiki runs only at build time; highlighted HTML strings are passed to
+  client components. Every block has a language label, an Animate UI copy button
+  with check animation, and internal horizontal scrolling on small screens.
+  Line numbers are not used (no lines are referenced by number).
+- **Flags table**: monospace flag names, type, default and description; row hover
+  wash and `:target` highlight; below 700px rows stack as cards with the flag
+  first and no sideways scrolling.
+- **Feedback**: Yes stores a yes vote; No opens a short labelled feedback field;
+  both show a sonner toast and store the answer in `localStorage`
+  (`atlas-feedback`). There is no server — entries stay in the browser.
+- **Theme**: an inline boot script sets `data-theme="dark"` and `.dark` before
+  paint; the toggle stores `atlas-theme`. Until the reader chooses, system
+  preference changes are followed. Code colours use Shiki CSS variables that
+  respond to the theme.
+- **Accessibility**: skip link, visible focus rings, ordered headings, labelled
+  code regions and copy buttons, tab semantics on package-manager commands,
+  colour never the only signal in callouts, and reduced-motion overrides.
+
+## Editing
+
+- Change copy in `app/src/data.mjs` (commands, flags, regions, errors, exit
+  codes, page metadata, navigation). Change page layout in `app/src/pages/`.
+- After editing content, run `npm run dev` or `npm run index` so the search index
+  is current.
+- Adding a page: add `app/<route>/page.jsx` and a `PAGES` + `NAV_GROUPS` entry.
+- Branding: tokens at the top of `app/src/styles.css`, metadata in
+  `app/layout.jsx`.
 
 ## Limits
 
-Three pages, no versioned content, no MDX, no generated API reference, no
-analytics and no backend search. The theme choice persists in `localStorage`;
-everything else resets on reload.
+Five sample pages, no MDX pipeline, no versioned docs, no backend search and no
+feedback server. Atlas, its commands, regions and release IDs are fictional
+sample content.

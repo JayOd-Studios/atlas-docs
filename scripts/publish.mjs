@@ -19,7 +19,11 @@ const generated = [
   "404",
   "_not-found",
   "_next",
-  "assets"
+  "assets",
+  "install",
+  "environments",
+  "regions",
+  "errors"
 ];
 for (const name of generated) {
   rmSync(join(root, name), { recursive: true, force: true });

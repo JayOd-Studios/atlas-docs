@@ -1,0 +1,461 @@
+{
+  "generatedFrom": "app/src/data.mjs",
+  "suggested": [
+    "deploy",
+    "install",
+    "errors",
+    "regions"
+  ],
+  "entries": [
+    {
+      "id": "page:install",
+      "type": "page",
+      "group": "Getting started",
+      "title": "Install the CLI",
+      "context": "Getting started",
+      "href": "/install/",
+      "keywords": "The Atlas CLI is one binary with no runtime dependencies. Install it with the package manager you already use."
+    },
+    {
+      "id": "heading:install:package",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Install with a package manager",
+      "context": "Install the CLI",
+      "href": "/install/#package",
+      "keywords": "Install with a package manager Install the CLI"
+    },
+    {
+      "id": "heading:install:requirements",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Requirements",
+      "context": "Install the CLI",
+      "href": "/install/#requirements",
+      "keywords": "Requirements Install the CLI"
+    },
+    {
+      "id": "heading:install:verify-install",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Verify the install",
+      "context": "Install the CLI",
+      "href": "/install/#verify-install",
+      "keywords": "Verify the install Install the CLI"
+    },
+    {
+      "id": "page:deploy",
+      "type": "page",
+      "group": "Getting started",
+      "title": "Deploy your first app",
+      "context": "Getting started",
+      "href": "/",
+      "keywords": "One command ships a build to the region you name, then keeps the previous release live until traffic moves. This guide takes about four minutes from an empty directory."
+    },
+    {
+      "id": "heading:deploy:prerequisites",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Prerequisites",
+      "context": "Deploy your first app",
+      "href": "/#prerequisites",
+      "keywords": "Prerequisites Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:run-deploy",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Run the deploy",
+      "context": "Deploy your first app",
+      "href": "/#run-deploy",
+      "keywords": "Run the deploy Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:authenticate",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Authenticate",
+      "context": "Deploy your first app › Run the deploy",
+      "href": "/#authenticate",
+      "keywords": "Authenticate Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:deploy",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Deploy",
+      "context": "Deploy your first app › Run the deploy",
+      "href": "/#deploy",
+      "keywords": "Deploy Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:watch-traffic-move",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Watch traffic move",
+      "context": "Deploy your first app › Run the deploy",
+      "href": "/#watch-traffic-move",
+      "keywords": "Watch traffic move Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:flags",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Flags",
+      "context": "Deploy your first app",
+      "href": "/#flags",
+      "keywords": "Flags Deploy your first app"
+    },
+    {
+      "id": "heading:deploy:verify",
+      "type": "heading",
+      "group": "Getting started",
+      "title": "Verify the deployment",
+      "context": "Deploy your first app",
+      "href": "/#verify",
+      "keywords": "Verify the deployment Deploy your first app"
+    },
+    {
+      "id": "page:environments",
+      "type": "page",
+      "group": "Guides",
+      "title": "Environment variables, previews and rollbacks",
+      "context": "Guides",
+      "href": "/environments/",
+      "keywords": "Every deploy reads variables from the environment you name. Previews keep production traffic on the current release, and the release it replaces stays addressable for rollback."
+    },
+    {
+      "id": "heading:environments:environment-variables",
+      "type": "heading",
+      "group": "Guides",
+      "title": "Environment variables",
+      "context": "Environment variables, previews and rollbacks",
+      "href": "/environments/#environment-variables",
+      "keywords": "Environment variables Environment variables, previews and rollbacks"
+    },
+    {
+      "id": "heading:environments:previews",
+      "type": "heading",
+      "group": "Guides",
+      "title": "Previews",
+      "context": "Environment variables, previews and rollbacks",
+      "href": "/environments/#previews",
+      "keywords": "Previews Environment variables, previews and rollbacks"
+    },
+    {
+      "id": "heading:environments:rollbacks",
+      "type": "heading",
+      "group": "Guides",
+      "title": "Rollbacks",
+      "context": "Environment variables, previews and rollbacks",
+      "href": "/environments/#rollbacks",
+      "keywords": "Rollbacks Environment variables, previews and rollbacks"
+    },
+    {
+      "id": "page:regions",
+      "type": "page",
+      "group": "Guides",
+      "title": "Regions",
+      "context": "Guides",
+      "href": "/regions/",
+      "keywords": "Atlas serves each deployment from one region. Name it with --region, or let Atlas use the nearest region."
+    },
+    {
+      "id": "heading:regions:available-regions",
+      "type": "heading",
+      "group": "Guides",
+      "title": "Available regions",
+      "context": "Regions",
+      "href": "/regions/#available-regions",
+      "keywords": "Available regions Regions"
+    },
+    {
+      "id": "heading:regions:choose-a-region",
+      "type": "heading",
+      "group": "Guides",
+      "title": "Choose a region",
+      "context": "Regions",
+      "href": "/regions/#choose-a-region",
+      "keywords": "Choose a region Regions"
+    },
+    {
+      "id": "page:errors",
+      "type": "page",
+      "group": "Errors",
+      "title": "Errors",
+      "context": "Reference",
+      "href": "/errors/",
+      "keywords": "Every failed request returns a JSON body with a code, a message and a request ID. Fix the cause using the table below; quote the request ID if you open a support ticket."
+    },
+    {
+      "id": "heading:errors:response",
+      "type": "heading",
+      "group": "Errors",
+      "title": "The error body",
+      "context": "Errors",
+      "href": "/errors/#response",
+      "keywords": "The error body Errors"
+    },
+    {
+      "id": "heading:errors:codes",
+      "type": "heading",
+      "group": "Errors",
+      "title": "Error codes",
+      "context": "Errors",
+      "href": "/errors/#codes",
+      "keywords": "Error codes Errors"
+    },
+    {
+      "id": "heading:errors:exit-codes",
+      "type": "heading",
+      "group": "Errors",
+      "title": "CLI exit codes",
+      "context": "Errors",
+      "href": "/errors/#exit-codes",
+      "keywords": "CLI exit codes Errors"
+    },
+    {
+      "id": "flag:--region",
+      "type": "flag",
+      "group": "Getting started",
+      "title": "--region",
+      "context": "Deploy your first app › Flags",
+      "href": "/#flag-region",
+      "keywords": "--region region string nearest Region that serves the deployment. flag flags deploy"
+    },
+    {
+      "id": "flag:--prod",
+      "type": "flag",
+      "group": "Getting started",
+      "title": "--prod",
+      "context": "Deploy your first app › Flags",
+      "href": "/#flag-prod",
+      "keywords": "--prod prod boolean false Promotes the release to production traffic. flag flags deploy"
+    },
+    {
+      "id": "flag:--dry-run",
+      "type": "flag",
+      "group": "Getting started",
+      "title": "--dry-run",
+      "context": "Deploy your first app › Flags",
+      "href": "/#flag-dry-run",
+      "keywords": "--dry-run dry-run boolean false Prints the change set and exits without shipping the build. flag flags deploy"
+    },
+    {
+      "id": "flag:--env",
+      "type": "flag",
+      "group": "Getting started",
+      "title": "--env",
+      "context": "Deploy your first app › Flags",
+      "href": "/#flag-env",
+      "keywords": "--env env string production Environment name for scoped variables. flag flags deploy"
+    },
+    {
+      "id": "command:atlas login",
+      "type": "command",
+      "group": "Getting started",
+      "title": "atlas login",
+      "context": "Deploy your first app › Authenticate",
+      "href": "/#authenticate",
+      "keywords": "atlas login command cli Deploy your first app"
+    },
+    {
+      "id": "command:atlas deploy --region \"eu-west\" --prod",
+      "type": "command",
+      "group": "Getting started",
+      "title": "atlas deploy --region \"eu-west\" --prod",
+      "context": "Deploy your first app › Deploy",
+      "href": "/#deploy",
+      "keywords": "atlas deploy --region \"eu-west\" --prod command cli Deploy your first app"
+    },
+    {
+      "id": "command:atlas deploy --region \"eu-west\" --prod --dry-run",
+      "type": "command",
+      "group": "Getting started",
+      "title": "atlas deploy --region \"eu-west\" --prod --dry-run",
+      "context": "Deploy your first app › Deploy",
+      "href": "/#deploy",
+      "keywords": "atlas deploy --region \"eu-west\" --prod --dry-run command cli Deploy your first app"
+    },
+    {
+      "id": "command:node --version",
+      "type": "command",
+      "group": "Getting started",
+      "title": "node --version",
+      "context": "Deploy your first app › Prerequisites",
+      "href": "/#prerequisites",
+      "keywords": "node --version command cli Deploy your first app"
+    },
+    {
+      "id": "command:atlas releases list --limit 3",
+      "type": "command",
+      "group": "Getting started",
+      "title": "atlas releases list --limit 3",
+      "context": "Deploy your first app › Verify the deployment",
+      "href": "/#verify",
+      "keywords": "atlas releases list --limit 3 command cli Deploy your first app"
+    },
+    {
+      "id": "command:npm install --global @atlas/cli",
+      "type": "command",
+      "group": "Getting started",
+      "title": "npm install --global @atlas/cli",
+      "context": "Install the CLI › Install with a package manager",
+      "href": "/install/#package",
+      "keywords": "npm install --global @atlas/cli command cli Install the CLI"
+    },
+    {
+      "id": "command:pnpm add --global @atlas/cli",
+      "type": "command",
+      "group": "Getting started",
+      "title": "pnpm add --global @atlas/cli",
+      "context": "Install the CLI › Install with a package manager",
+      "href": "/install/#package",
+      "keywords": "pnpm add --global @atlas/cli command cli Install the CLI"
+    },
+    {
+      "id": "command:bun add --global @atlas/cli",
+      "type": "command",
+      "group": "Getting started",
+      "title": "bun add --global @atlas/cli",
+      "context": "Install the CLI › Install with a package manager",
+      "href": "/install/#package",
+      "keywords": "bun add --global @atlas/cli command cli Install the CLI"
+    },
+    {
+      "id": "command:atlas --version",
+      "type": "command",
+      "group": "Getting started",
+      "title": "atlas --version",
+      "context": "Install the CLI › Verify the install",
+      "href": "/install/#verify-install",
+      "keywords": "atlas --version command cli Install the CLI"
+    },
+    {
+      "id": "command:atlas deploy --region \"eu-west\" --env preview",
+      "type": "command",
+      "group": "Guides",
+      "title": "atlas deploy --region \"eu-west\" --env preview",
+      "context": "Environment variables, previews and rollbacks › Previews",
+      "href": "/environments/#previews",
+      "keywords": "atlas deploy --region \"eu-west\" --env preview command cli Environment variables, previews and rollbacks"
+    },
+    {
+      "id": "command:atlas deploy --region \"us-east\" --prod",
+      "type": "command",
+      "group": "Guides",
+      "title": "atlas deploy --region \"us-east\" --prod",
+      "context": "Regions › Choose a region",
+      "href": "/regions/#choose-a-region",
+      "keywords": "atlas deploy --region \"us-east\" --prod command cli Regions"
+    },
+    {
+      "id": "region:eu-west",
+      "type": "region",
+      "group": "Guides",
+      "title": "eu-west",
+      "context": "Regions › Available regions",
+      "href": "/regions/#region-eu-west",
+      "keywords": "eu-west Western Europe region regions"
+    },
+    {
+      "id": "region:us-east",
+      "type": "region",
+      "group": "Guides",
+      "title": "us-east",
+      "context": "Regions › Available regions",
+      "href": "/regions/#region-us-east",
+      "keywords": "us-east Eastern United States region regions"
+    },
+    {
+      "id": "region:ap-southeast",
+      "type": "region",
+      "group": "Guides",
+      "title": "ap-southeast",
+      "context": "Regions › Available regions",
+      "href": "/regions/#region-ap-southeast",
+      "keywords": "ap-southeast Southeast Asia region regions"
+    },
+    {
+      "id": "error:ATL-401",
+      "type": "error",
+      "group": "Errors",
+      "title": "ATL-401",
+      "context": "Errors › Error codes",
+      "href": "/errors/#atl-401",
+      "keywords": "ATL-401 Missing or expired token. Run `atlas login` again. Tokens last 30 days. error errors"
+    },
+    {
+      "id": "error:ATL-409",
+      "type": "error",
+      "group": "Errors",
+      "title": "ATL-409",
+      "context": "Errors › Error codes",
+      "href": "/errors/#atl-409",
+      "keywords": "ATL-409 A deploy is already in progress. Wait for the in-progress deploy to finish, then run the command again. error errors"
+    },
+    {
+      "id": "error:ATL-422",
+      "type": "error",
+      "group": "Errors",
+      "title": "ATL-422",
+      "context": "Errors › Error codes",
+      "href": "/errors/#atl-422",
+      "keywords": "ATL-422 The build output directory is missing or empty. Check the build script, and that `dist/` exists after it runs. error errors"
+    },
+    {
+      "id": "error:ATL-429",
+      "type": "error",
+      "group": "Errors",
+      "title": "ATL-429",
+      "context": "Errors › Error codes",
+      "href": "/errors/#atl-429",
+      "keywords": "ATL-429 Rate limit reached. Back off using the `Retry-After` header. Limit is 60 deploys an hour. error errors"
+    },
+    {
+      "id": "error:ATL-503",
+      "type": "error",
+      "group": "Errors",
+      "title": "ATL-503",
+      "context": "Errors › Error codes",
+      "href": "/errors/#atl-503",
+      "keywords": "ATL-503 Region unavailable. Retry once, then deploy to another region from the Regions reference. error errors"
+    },
+    {
+      "id": "exit:0",
+      "type": "exit",
+      "group": "Errors",
+      "title": "Exit code 0",
+      "context": "Errors › CLI exit codes",
+      "href": "/errors/#exit-codes",
+      "keywords": "exit code 0 Success — release is live. cli"
+    },
+    {
+      "id": "exit:1",
+      "type": "exit",
+      "group": "Errors",
+      "title": "Exit code 1",
+      "context": "Errors › CLI exit codes",
+      "href": "/errors/#exit-codes",
+      "keywords": "exit code 1 Build failed. Read the build log, not the JSON body. cli"
+    },
+    {
+      "id": "exit:2",
+      "type": "exit",
+      "group": "Errors",
+      "title": "Exit code 2",
+      "context": "Errors › CLI exit codes",
+      "href": "/errors/#exit-codes",
+      "keywords": "exit code 2 Invalid flags or invalid configuration. cli"
+    },
+    {
+      "id": "exit:3",
+      "type": "exit",
+      "group": "Errors",
+      "title": "Exit code 3",
+      "context": "Errors › CLI exit codes",
+      "href": "/errors/#exit-codes",
+      "keywords": "exit code 3 Authentication failure. cli"
+    }
+  ]
+}

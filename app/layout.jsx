@@ -1,17 +1,23 @@
 import Script from "next/script";
+
+import DocsShell from "./src/components/DocsShell.jsx";
 import "./src/styles.css";
 
 export const metadata = {
-  title: "Deploy your first app — Atlas Docs",
+  title: {
+    default: "Deploy your first app — Atlas Docs",
+    template: "%s"
+  },
   description:
-    "A sample developer documentation site: searchable navigation, tabbed install, code blocks and versioned pages. Fictional product, built as a portfolio template by JayOd Studios."
+    "Atlas Docs — clean technical documentation sample: sidebar navigation, command search, build-time highlighted code blocks, flags reference and error codes. Fictional product, built as a portfolio template by JayOd Studios."
 };
 
 export const viewport = {
   themeColor: "#ffffff"
 };
 
-const themeBoot = `(function(){try{var saved=localStorage.getItem("atlas-theme");var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(dark)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();`;
+// Set the theme before first paint: saved choice first, system preference next.
+const themeBoot = `(function(){try{var saved=localStorage.getItem("atlas-theme");var dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(dark){document.documentElement.setAttribute("data-theme","dark");document.documentElement.classList.add("dark");}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
@@ -20,8 +26,11 @@ export default function RootLayout({ children }) {
         <Script id="atlas-theme-boot" strategy="beforeInteractive">
           {themeBoot}
         </Script>
-        {children}
-        <noscript>Atlas Docs needs JavaScript for navigation, search and the theme switch.</noscript>
+        <DocsShell>{children}</DocsShell>
+        <noscript>
+          Atlas Docs needs JavaScript for search, the theme switch and the
+          table of contents.
+        </noscript>
       </body>
     </html>
   );
